@@ -1,14 +1,20 @@
 # Simuletic
 
-**Synthetic CCTV and security datasets for computer vision.** Weapons, knives, falls, fights, PPE compliance, shoplifting, fire and drones, seen from real CCTV camera angles, with hard negatives, labelled in YOLO and COCO. No real people, so no privacy problem.
+Synthetic CCTV datasets and evaluation tools for computer vision. Choose a file format below, inspect a sample and test on cameras outside the training set.
 
-Simuletic is a Swedish company (since 2023) that sells synthetic CCTV and security datasets for computer vision: 16 datasets with YOLO and COCO labels, one-time licences from $149 (research) and $590 (commercial), free samples on Hugging Face, Kaggle and GitHub, and detectors measured on real footage.
+[Browse all datasets](https://simuletic.com/datasets?utm_source=github&utm_medium=referral&utm_campaign=github_profile&utm_content=overview) · [Request video specifications and a quote](https://simuletic.com/datasets/video?utm_source=github&utm_medium=referral&utm_campaign=github_profile&utm_content=video) · [Describe a custom camera view](https://simuletic.com/custom-data?utm_source=github&utm_medium=referral&utm_campaign=github_profile&utm_content=custom)
 
-[Website](https://simuletic.com/?utm_source=github&utm_medium=profile&utm_campaign=profile) · [All datasets](https://simuletic.com/datasets?utm_source=github&utm_medium=profile&utm_campaign=profile) · [Hugging Face](https://huggingface.co/Simuletic) · contact@simuletic.com
+## Three ways to start
+
+| Goal | Reproducible example |
+| --- | --- |
+| Split video without sharing clips | [Shoplifting notebook](https://github.com/Simuletic/simuletic-vision/blob/main/examples/retail-split-audit.ipynb) and [Python script](https://github.com/Simuletic/simuletic-vision/blob/main/examples/retail_split.py) using [eight Kaggle clips](https://www.kaggle.com/datasets/simuletic/cctv-shoplifting-detection-dataset-yolo-and-vlm) |
+| Evaluate a fall alarm | [D-FINE Nano and Small](https://github.com/Simuletic/fall-detector) on two staged, real-footage tests |
+| Estimate alert workload | [False alarms per camera-hour calculator](https://simuletic.com/tools/false-alarms-per-camera-hour?utm_source=github&utm_medium=referral&utm_campaign=github_profile&utm_content=calculator) |
 
 ## Free dataset samples on GitHub
 
-Each repo has a free sample with YOLO and COCO labels, hard negatives or violation cases, a Colab notebook that fine-tunes YOLO11, and a link to the full 1,000-image dataset.
+These five repositories include YOLO and COCO annotations. Check each sample licence before use.
 
 <table>
 <tr>
@@ -41,33 +47,28 @@ Each repo has a free sample with YOLO and COCO labels, hard negatives or violati
 </tr>
 </table>
 
-Also: [cctv-aggressive-poses-fight-detection-dataset](https://github.com/Simuletic/cctv-aggressive-poses-fight-detection-dataset) (aggressive poses and fights) · [full dataset](https://simuletic.com/datasets/cctv-aggressive-pose-detection-dataset?utm_source=github&utm_medium=profile&utm_campaign=profile)
+[Airport luggage](https://github.com/Simuletic/airport-cctv-unattended-luggage-dataset) includes 200 images with attended and unattended bags. The [fight detection guide](https://github.com/Simuletic/cctv-aggressive-poses-fight-detection-dataset) shows how to inspect 103 images hosted on Kaggle and Hugging Face.
 
-Full datasets: one-time licence, **$149 research** or **$590 commercial**. Larger sets (5,000 or 10,000 images) on request.
+The full datasets have separate terms. Sign in for standard image prices. Ask for the clip inventory and permitted uses by email for video.
 
-## More free samples on Hugging Face
+## Find the right release
 
-| Area | Datasets |
-|---|---|
-| Security CCTV | [Weapon](https://huggingface.co/datasets/Simuletic/cctv-weapon-dataset) · [Knife](https://huggingface.co/datasets/Simuletic/cctv-knife-detection-dataset) · [Rifles vs umbrellas](https://huggingface.co/datasets/Simuletic/CCTV_Weapon_Detection_Rifles_vs_Umbrellas) · [Handgun vs bag of chips](https://huggingface.co/datasets/Simuletic/Weapon_Detection_Dataset_Handgun_vs_BagOfChips) · [ATM robbery](https://huggingface.co/datasets/Simuletic/CCTV_ATM_Robbery_Detection_Dataset_Gun_Knife) · [Aggressive poses / fights](https://huggingface.co/datasets/Simuletic/CCTV_Aggressive_Poses_Fight_Detection_Dataset) · [Pedestrian attributes](https://huggingface.co/datasets/Simuletic/CCTV-Pedestrian-1K-Person-Attribute-Dataset) |
-| Safety | [Fall / lying down](https://huggingface.co/datasets/Simuletic/CCTV_Incident_Dataset_Fall_Lying_Down_Detection) · [PPE compliance](https://huggingface.co/datasets/Simuletic/cctv-ppe-compliance-detection-dataset) · [Smoke and fire](https://huggingface.co/datasets/Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset) · [Long-distance wildfire smoke](https://huggingface.co/datasets/Simuletic/Long_Distance_Wildfire_Smoke_Detection_Dataset) · [Driver drowsiness](https://huggingface.co/datasets/Simuletic/Driver_Drowsiness_Monitoring_Detection_Dataset) |
-| Drones and aerial | [Airport drone threats](https://huggingface.co/datasets/Simuletic/Airport_Drone_Threat_And_Safety_Dataset) · [Drone swarms](https://huggingface.co/datasets/Simuletic/Military-Drone-Swarm-Saturation-Attack-Dataset) · [UAV view: battle tanks](https://huggingface.co/datasets/Simuletic/UAV-Aerial-View-Battle-Tank-Detection-Dataset) |
-| Vision-language | [Surveillance VLM: weapon and knife captions](https://huggingface.co/datasets/Simuletic/Surveillance-VLM-Weapon-Knife-Detection-Dataset) |
+| Task | Where to start |
+| --- | --- |
+| Fall detection | [60 images with boxes](https://github.com/Simuletic/cctv-fall-detection-dataset) or [111 images with pose keypoints](https://huggingface.co/datasets/Simuletic/CCTV_Incident_Dataset_Fall_Lying_Down_Detection) |
+| Smoke and fire | [Close-range CCTV](https://huggingface.co/datasets/Simuletic/CCTV-Smoke-Fire-Emergency-Detection-Dataset) or [distant wildfire plumes](https://huggingface.co/datasets/Simuletic/Long_Distance_Wildfire_Smoke_Detection_Dataset) |
+| Safety | [PPE worn incorrectly or missing](https://huggingface.co/datasets/Simuletic/cctv-ppe-compliance-detection-dataset) and [unattended baggage](https://huggingface.co/datasets/Simuletic/airport-cctv-unattended-luggage-dataset) |
+| Driver monitoring | [168 in-cabin frames on Kaggle](https://www.kaggle.com/datasets/simuletic/driver-drowsiness-detection-monitoring-dataset) |
+| Retail behaviour | [Shoplifting and ordinary shopping](https://www.kaggle.com/datasets/simuletic/cctv-shoplifting-detection-dataset-yolo-and-vlm) |
+| Vision and language | [Visual grounding](https://huggingface.co/datasets/Simuletic/Surveillance-VLM-Weapon-Knife-Detection-Dataset) and [pedestrian attributes](https://huggingface.co/datasets/Simuletic/CCTV-Pedestrian-1K-Person-Attribute-Dataset) |
 
-## Measured on real footage
+[Hugging Face collection](https://huggingface.co/collections/Simuletic/synthetic-cctv-and-security-datasets-free-samples-6ae1f208e6dd01e15ef22a2d) · [Kaggle datasets](https://www.kaggle.com/simuletic) · [Simuletic Vision toolkit](https://github.com/Simuletic/simuletic-vision)
 
-We train small detectors only on our synthetic data and score them on public real-footage test sets the models never saw.
+## Evaluation
 
-- **Fall detection model** (D-FINE Small and Nano): a synthetic-only model catches 97% of people lying on the floor at 5% false alarms on CAUCAFall, and 83–87% of falls in a second home (GMDCSA-24) where a model trained on real footage from one room catches 24%. [Model page](https://simuletic.com/models/fall-detection-model?utm_source=github&utm_medium=profile&utm_campaign=profile) · [Case study with the full table](https://simuletic.com/case-studies/synthetic-only-fall-model-on-real-footage?utm_source=github&utm_medium=profile&utm_campaign=profile) · [Method guide](https://simuletic.com/guides/synthetic-only-fall-detection-d-fine-vs-yolo?utm_source=github&utm_medium=profile&utm_campaign=profile)
+On CAUCAFall, Nano detected 95.6% of lying frames at a 1% frame false-positive rate across three training seeds. This result measures frames on that test set. See [the evaluation protocol and limits](https://simuletic.com/models/fall-detection-model?utm_source=github&utm_medium=referral&utm_campaign=github_profile&utm_content=evidence) before estimating performance on your own cameras.
 
-## Tools
-
-- [simuletic-vision](https://github.com/Simuletic/simuletic-vision): Python toolkit to validate YOLO-format datasets and train, evaluate and run RF-DETR detectors on synthetic and real data.
-
-## Services
-
-- **[Custom datasets](https://simuletic.com/custom-data?utm_source=github&utm_medium=profile&utm_campaign=profile)** rendered into your own camera views and classes, as images or video clips.
-- **[False-Positive Stress Test](https://simuletic.com/stress-test?utm_source=github&utm_medium=profile&utm_campaign=profile)**: we run your detector against hard negatives and edge cases and send a failure report.
+For a separate assessment, see [the false-positive stress test](https://simuletic.com/stress-test?utm_source=github&utm_medium=referral&utm_campaign=github_profile&utm_content=stress_test).
 
 ## Contact
 
